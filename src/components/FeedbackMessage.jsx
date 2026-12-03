@@ -1,7 +1,11 @@
-const FeedbackMessage = ({ feedback }) => {
+const FeedbackMessage = ({
+    feedback,
+    isActivityComplete = false,
+}) => {
     return (
         <div
-            className="feedback-container"
+            className={`feedback-container ${isActivityComplete ? "feedback-hidden" : ""
+                }`}
             role="status"
             aria-live="polite"
             aria-atomic="true"

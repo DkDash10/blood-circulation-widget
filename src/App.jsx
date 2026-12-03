@@ -46,6 +46,11 @@ const App = () => {
     resetVersion,
   });
 
+  const isActivityComplete =
+    completedCount === circulationFlags.length &&
+    animatedCount === circulationFlags.length &&
+    !isAnimating;
+
   const isInteractionLocked =
     !hasAnimationError &&
     (!isReady || isAnimating);
@@ -128,12 +133,19 @@ const App = () => {
                 : ""
                 }`}
             >
-              <FeedbackMessage feedback={feedback} />
+              <FeedbackMessage
+                feedback={feedback}
+                isActivityComplete={isActivityComplete}
+              />
 
               <Timeline
                 steps={initialTimelineSteps}
                 completedCount={completedCount}
-                showConnector={feedback?.type === "success"}
+                showConnector={
+                  feedback?.type === "success" &&
+                  !isActivityComplete
+                }
+                feedback={isActivityComplete ? null : feedback}
               />
             </div>
           </div>

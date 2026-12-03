@@ -574,6 +574,13 @@
     line-height: 1.4;
 }
 
+/* Final activity completion */
+
+.feedback-container.feedback-hidden {
+    visibility: hidden;
+    pointer-events: none;
+}
+
 /* ========================================
    Timeline and feedback connector
 ======================================== */
