@@ -9,6 +9,7 @@ import WidgetControls from "./components/WidgetControls";
 import FeedbackMessage from "./components/FeedbackMessage";
 
 import useCirculation from "./hooks/useCirculation";
+import useLottieAnimation from "./hooks/useLottieAnimation";
 
 import {
   circulationFlags,
@@ -24,14 +25,46 @@ const App = () => {
     feedback,
     completedCount,
     hasStarted,
+    resetVersion,
     handleFlagSelect,
     handleFlagPlacement,
     handleDragCancel,
     handleReset,
   } = useCirculation();
 
+  const {
+    progressiveContainerRef,
+    loopContainerRef,
+    isReady,
+    isAnimating,
+    isLooping,
+    hasAnimationError,
+  } = useLottieAnimation({
+    completedCount,
+    resetVersion,
+  });
+
+  const isInteractionLocked =
+    !hasAnimationError &&
+    (!isReady || isAnimating);
+
+  const handleSafeFlagSelect = (flagId) => {
+    if (isInteractionLocked) return;
+
+    handleFlagSelect(flagId);
+  };
+
+  const handleSafeFlagPlacement = (
+    flagId,
+    markerId
+  ) => {
+    if (isInteractionLocked) return false;
+
+    return handleFlagPlacement(flagId, markerId);
+  };
+
   const handleMarkerClick = (markerId) => {
-    if (!activeFlag) return;
+    if (!activeFlag || isInteractionLocked) return;
 
     handleFlagPlacement(activeFlag, markerId);
   };
@@ -52,7 +85,13 @@ const App = () => {
         <div className="widget-content">
           <CirculationDiagram
             placedFlags={placedFlags}
+            completedCount={completedCount}
             onMarkerClick={handleMarkerClick}
+            progressiveContainerRef={progressiveContainerRef}
+            loopContainerRef={loopContainerRef}
+            isReady={isReady}
+            isLooping={isLooping}
+            isInteractionLocked={isInteractionLocked}
           />
 
           <div className="activity-panel">
@@ -65,6 +104,9 @@ const App = () => {
               onFlagSelect={handleFlagSelect}
               onFlagDrop={handleFlagPlacement}
               onDragCancel={handleDragCancel}
+              isInteractionLocked={
+                isInteractionLocked
+              }
             />
 
             <WidgetControls

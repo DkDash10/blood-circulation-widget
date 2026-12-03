@@ -11,6 +11,7 @@ const useCirculation = () => {
     const [placedFlags, setPlacedFlags] = useState([]);
     const [activeFlag, setActiveFlag] = useState(null);
     const [feedback, setFeedback] = useState(null);
+    const [resetVersion, setResetVersion] = useState(0);
 
     const completedCount = placedFlags.length;
 
@@ -46,19 +47,16 @@ const useCirculation = () => {
 
         const hint = circulationHints[expectedStep];
 
-        // Incorrect anatomical position
-
         if (!marker || flagId !== markerId) {
             setFeedback({
                 type: "error",
-                message: "Not yet. Try placing the label again.",
+                message:
+                    "Not yet. Try placing the label again.",
                 hint,
             });
 
             return false;
         }
-
-        // Incorrect circulation sequence
 
         if (marker.step !== expectedStep) {
             setFeedback({
@@ -69,8 +67,6 @@ const useCirculation = () => {
 
             return false;
         }
-
-        // Correct placement
 
         setPlacedFlags((previous) => [
             ...previous,
@@ -97,6 +93,8 @@ const useCirculation = () => {
         setPlacedFlags([]);
         setActiveFlag(null);
         setFeedback(null);
+
+        setResetVersion((previous) => previous + 1);
     };
 
     return {
@@ -106,6 +104,7 @@ const useCirculation = () => {
         completedCount,
         isCompleted,
         hasStarted,
+        resetVersion,
         handleFlagSelect,
         handleFlagPlacement,
         handleDragCancel,

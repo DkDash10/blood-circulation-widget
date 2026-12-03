@@ -2,26 +2,23 @@ const DiagramMarker = ({
     marker,
     placedFlag,
     onMarkerClick,
+    isInteractionLocked = false,
 }) => {
     const isPlaced = Boolean(placedFlag);
+
     if (isPlaced) return null;
 
     return (
         <button
             type="button"
-            className={`diagram-marker ${isPlaced ? "diagram-marker-placed" : ""
-                }`}
+            className="diagram-marker"
             style={{
                 left: `${marker.x}%`,
                 top: `${marker.y}%`,
             }}
-            aria-label={
-                isPlaced
-                    ? `${placedFlag.label} completed`
-                    : `Placement position ${marker.step}`
-            }
+            aria-label={`Placement position ${marker.step}`}
             data-marker-id={marker.id}
-            disabled={isPlaced}
+            disabled={isInteractionLocked}
             onClick={() => onMarkerClick(marker.id)}
         >
             <img

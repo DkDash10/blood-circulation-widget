@@ -1,23 +1,67 @@
 import DiagramMarker from "./DiagramMarker";
-import { diagramMarkers, circulationFlags, } from "../data/circulationData";
 
-const CirculationDiagram = ({ placedFlags, onMarkerClick }) => {
+import {
+    diagramMarkers,
+    circulationFlags,
+} from "../data/circulationData";
+
+const CirculationDiagram = ({
+    placedFlags,
+    onMarkerClick,
+    progressiveContainerRef,
+    loopContainerRef,
+    isLooping,
+    isReady,
+    isInteractionLocked,
+}) => {
     return (
-        <section className="diagram-card">
+        <div className="diagram-card">
             <div className="diagram-wrapper">
+
+                {/* Static fallback and layout placeholder */}
+
                 <img
                     src="/assets/images/diagram.svg"
                     alt="Blood circulation diagram"
-                    className="diagram-image"
+                    className={`diagram-image ${isReady
+                            ? "diagram-image-hidden"
+                            : ""
+                        }`}
                     draggable={false}
                 />
 
+                {/* Main circulation animation */}
+
+                <div
+                    ref={progressiveContainerRef}
+                    className={`circulation-animation progressive-animation ${isReady
+                            ? "animation-visible"
+                            : ""
+                        }`}
+                    aria-hidden="true"
+                />
+
+                {/* Continuous blood flow overlay */}
+
+                <div
+                    ref={loopContainerRef}
+                    className={`circulation-animation loop-animation ${isReady && isLooping
+                            ? "animation-visible"
+                            : ""
+                        }`}
+                    aria-hidden="true"
+                />
+
+                {/* Interactive markers */}
+
                 {diagramMarkers.map((marker) => {
-                    const placedFlag = placedFlags.includes(marker.id)
-                        ? circulationFlags.find(
-                            (flag) => flag.id === marker.id
-                        )
-                        : null;
+                    const placedFlag =
+                        placedFlags.includes(marker.id)
+                            ? circulationFlags.find(
+                                (flag) =>
+                                    flag.id === marker.id
+                            )
+                            : null;
 
                     return (
                         <DiagramMarker
@@ -25,28 +69,38 @@ const CirculationDiagram = ({ placedFlags, onMarkerClick }) => {
                             marker={marker}
                             placedFlag={placedFlag}
                             onMarkerClick={onMarkerClick}
+                            isInteractionLocked={
+                                isInteractionLocked
+                            }
                         />
                     );
                 })}
             </div>
 
-            <div className="diagram-legend">
-                <span>
-                    <i className="legend-dot oxygen-poor" />
-                    Blood that needs oxygen
-                </span>
+            {/* Oxygen legend */}
 
-                <span>
-                    <i className="legend-dot oxygen-rich" />
-                    Blood full of oxygen
-                </span>
-            </div>
+            {isReady && (
+                <>
+                    <div className="diagram-legend">
+                        <span>
+                            <span className="legend-dot oxygen-poor" />
+                            Blood that needs oxygen
+                        </span>
 
-            <p className="diagram-note">
-                The heart is drawn facing you, so its right side is on your left.
-            </p>
-        </section>
+                        <span>
+                            <span className="legend-dot oxygen-rich" />
+                            Blood full of oxygen
+                        </span>
+                    </div>
+
+                    <p className="diagram-note">
+                        The heart is drawn facing you,
+                        so its right side is on your left.
+                    </p>
+                </>
+            )}
+        </div>
     );
-}
+};
 
 export default CirculationDiagram;

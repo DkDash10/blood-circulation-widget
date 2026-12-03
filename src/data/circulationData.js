@@ -40,37 +40,37 @@ export const diagramMarkers = [
         id: "right-atrium",
         step: 1,
         x: 42,
-        y: 45,
+        y: 51,
     },
     {
         id: "right-ventricle",
         step: 2,
         x: 47,
-        y: 51,
+        y: 58,
     },
     {
         id: "lungs",
         step: 3,
-        x: 41,
-        y: 21,
+        x: 40,
+        y: 23,
     },
     {
         id: "left-atrium",
         step: 4,
         x: 52,
-        y: 44,
+        y: 49,
     },
     {
         id: "left-ventricle",
         step: 5,
-        x: 54,
-        y: 50,
+        x: 56,
+        y: 56,
     },
     {
         id: "body-vessels",
         step: 6,
-        x: 51,
-        y: 66,
+        x: 52,
+        y: 74,
     },
 ];
 
@@ -124,4 +124,24 @@ export const circulationHints = {
     5: "Which part of the heart comes after the left atrium?",
 
     6: "Where does the blood go after the left ventricle?",
+};
+
+export const circulationFrames = [
+    0,
+    108,
+    200,
+    400,
+    550,
+    685,
+    910,
+];
+
+export const circulationAnimationConfig = {
+    progressivePath:
+        "/assets/animations/circulation.json",
+
+    loopPath:
+        "/assets/animations/loop-circulation.json",
+
+    playbackSpeed: 1,
 };

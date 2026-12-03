@@ -6,6 +6,7 @@ const Flag = ({
     flag,
     isActive,
     isPlaced,
+    isInteractionLocked = false,
     onSelect,
     onDrop,
     onCancel,
@@ -14,11 +15,13 @@ const Flag = ({
     const dragRef = useRef(null);
 
     const handlePointerDown = (event) => {
-        if (isPlaced) return;
+        if (isPlaced || isInteractionLocked) return;
 
         if (!event.isPrimary || event.button !== 0) return;
 
-        event.currentTarget.setPointerCapture(event.pointerId);
+        event.currentTarget.setPointerCapture(
+            event.pointerId
+        );
 
         dragRef.current = {
             startX: event.clientX,
@@ -99,10 +102,13 @@ const Flag = ({
                     isPlaced ? "flag-placed" : "",
                     dragPosition ? "flag-dragging" : "",
                     isActive && !isPlaced ? "flag-selected" : "",
+                    isInteractionLocked && !isPlaced
+                        ? "flag-locked"
+                        : "",
                 ]
                     .filter(Boolean)
                     .join(" ")}
-                disabled={isPlaced}
+                disabled={isPlaced || isInteractionLocked}
                 aria-pressed={isActive && !isPlaced}
                 onPointerDown={handlePointerDown}
                 onPointerMove={handlePointerMove}
@@ -112,7 +118,11 @@ const Flag = ({
                     if (dragRef.current) handlePointerCancel();
                 }}
                 onClick={(event) => {
-                    if (event.detail === 0 && !isPlaced) {
+                    if (
+                        event.detail === 0 &&
+                        !isPlaced &&
+                        !isInteractionLocked
+                    ) {
                         onSelect(flag.id);
                     }
                 }}
