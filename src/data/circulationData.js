@@ -34,3 +34,42 @@ export const initialTimelineSteps = [
     "Left ventricle",
     "Blood vessels to the body",
 ];
+
+export const diagramMarkers = [
+    {
+        id: "right-atrium",
+        step: 1,
+        x: 42,
+        y: 45,
+    },
+    {
+        id: "right-ventricle",
+        step: 2,
+        x: 47,
+        y: 51,
+    },
+    {
+        id: "lungs",
+        step: 3,
+        x: 41,
+        y: 21,
+    },
+    {
+        id: "left-atrium",
+        step: 4,
+        x: 52,
+        y: 44,
+    },
+    {
+        id: "left-ventricle",
+        step: 5,
+        x: 54,
+        y: 50,
+    },
+    {
+        id: "body-vessels",
+        step: 6,
+        x: 51,
+        y: 66,
+    },
+];

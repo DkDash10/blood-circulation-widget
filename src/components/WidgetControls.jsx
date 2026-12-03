@@ -1,11 +1,15 @@
-function WidgetControls({ onReset, onInsights, canReset }) {
+const WidgetControls = ({
+    onReset,
+    onInsights,
+    hasStarted,
+}) => {
     return (
-        <>
+        <div className="widget-controls">
             <button
                 type="button"
                 className="reset-button"
                 onClick={onReset}
-                disabled={!canReset}
+                disabled={!hasStarted}
             >
                 Start again
             </button>
@@ -15,11 +19,10 @@ function WidgetControls({ onReset, onInsights, canReset }) {
                 className="insights-button"
                 onClick={onInsights}
             >
-                <span aria-hidden="true">🔍</span>
                 Insights
             </button>
-        </>
+        </div>
     );
-}
+};
 
 export default WidgetControls;

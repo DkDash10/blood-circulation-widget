@@ -7,93 +7,108 @@ import FlagTray from "./components/FlagTray";
 import Timeline from "./components/Timeline";
 import WidgetControls from "./components/WidgetControls";
 
-import { circulationFlags, initialTimelineSteps } from "./data/circulationData";
+import useCirculation from "./hooks/useCirculation";
 
-function App() {
-  const [selectedFlags, setSelectedFlags] = useState([]);
+import {
+  circulationFlags,
+  initialTimelineSteps,
+} from "./data/circulationData";
+
+const App = () => {
   const [isInsightsOpen, setIsInsightsOpen] = useState(false);
 
-  const handleFlagClick = (flag) => {
-    setSelectedFlags((currentFlags) => {
-      if (currentFlags.some((item) => item.id === flag.id)) {
-        return currentFlags;
-      }
+  const {
+    placedFlags,
+    activeFlag,
+    completedCount,
+    hasStarted,
+    handleFlagSelect,
+    handleFlagPlacement,
+    handleDragCancel,
+    handleReset,
+  } = useCirculation();
 
-      return [...currentFlags, flag];
-    });
+  const handleMarkerClick = (markerId) => {
+    if (!activeFlag) return;
+
+    handleFlagPlacement(activeFlag, markerId);
   };
 
-  const handleReset = () => {
-    setSelectedFlags([]);
+  const handleOpenInsights = () => {
+    setIsInsightsOpen(true);
+  };
+
+  const handleCloseInsights = () => {
+    setIsInsightsOpen(false);
   };
 
   return (
     <main className="app">
-      <div className="widget">
+      <section className="widget">
         <Header />
 
         <div className="widget-content">
-          <CirculationDiagram />
+          <CirculationDiagram
+            placedFlags={placedFlags}
+            onMarkerClick={handleMarkerClick}
+          />
 
           <div className="activity-panel">
             <InstructionPanel />
 
             <FlagTray
-              flags={circulationFlags.filter(
-                (flag) =>
-                  !selectedFlags.some(
-                    (selectedFlag) => selectedFlag.id === flag.id
-                  )
-              )}
-              onFlagClick={handleFlagClick}
+              flags={circulationFlags}
+              placedFlags={placedFlags}
+              activeFlag={activeFlag}
+              onFlagSelect={handleFlagSelect}
+              onFlagDrop={handleFlagPlacement}
+              onDragCancel={handleDragCancel}
             />
 
             <WidgetControls
               onReset={handleReset}
-              onInsights={() => setIsInsightsOpen(true)}
-              canReset={selectedFlags.length > 0}
+              onInsights={handleOpenInsights}
+              hasStarted={hasStarted}
             />
 
             <Timeline
               steps={initialTimelineSteps}
-              completedCount={selectedFlags.length}
+              completedCount={completedCount}
             />
           </div>
         </div>
 
         {isInsightsOpen && (
           <div
-            className="modal-backdrop"
-            onClick={() => setIsInsightsOpen(false)}
+            className="modal-overlay"
+            onClick={handleCloseInsights}
           >
-            <section
-              className="insights-modal"
-              onClick={(event) => event.stopPropagation()}
+            <div
+              className="modal-content"
               role="dialog"
               aria-modal="true"
               aria-labelledby="insights-title"
+              onClick={(event) => event.stopPropagation()}
             >
-              <button
-                className="modal-close"
-                type="button"
-                onClick={() => setIsInsightsOpen(false)}
-                aria-label="Close insights"
-              >
-                ×
-              </button>
-
-              <h2 id="insights-title">Blood circulation</h2>
+              <h2 id="insights-title">Insights</h2>
 
               <p>
-                Blood moves around the body in a loop, always in the same
-                direction.
+                Learn how blood circulates through the
+                heart, lungs and the rest of the body.
               </p>
-            </section>
+
+              <button
+                type="button"
+                onClick={handleCloseInsights}
+              >
+                Close
+              </button>
+            </div>
           </div>
         )}
-      </div>
+      </section>
     </main>
   );
-}
+};
 
 export default App;

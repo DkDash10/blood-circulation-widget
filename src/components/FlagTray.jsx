@@ -1,17 +1,28 @@
 import Flag from "./Flag";
 
-function FlagTray({ flags, onFlagClick }) {
+const FlagTray = ({
+    flags,
+    placedFlags,
+    activeFlag,
+    onFlagSelect,
+    onFlagDrop,
+    onDragCancel,
+}) => {
     return (
-        <section className="flag-tray" aria-label="Available flags">
+        <div className="flag-tray">
             {flags.map((flag) => (
                 <Flag
                     key={flag.id}
-                    label={flag.label}
-                    onClick={() => onFlagClick(flag)}
+                    flag={flag}
+                    isActive={activeFlag === flag.id}
+                    isPlaced={placedFlags.includes(flag.id)}
+                    onSelect={onFlagSelect}
+                    onDrop={onFlagDrop}
+                    onCancel={onDragCancel}
                 />
             ))}
-        </section>
+        </div>
     );
-}
+};
 
 export default FlagTray;

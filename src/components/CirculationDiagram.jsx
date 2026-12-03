@@ -1,11 +1,34 @@
-function CirculationDiagram() {
+import DiagramMarker from "./DiagramMarker";
+import { diagramMarkers, circulationFlags, } from "../data/circulationData";
+
+const CirculationDiagram = ({ placedFlags, onMarkerClick }) => {
     return (
         <section className="diagram-card">
-            <img
-                className="circulation-diagram"
-                src="/assets/images/diagram.svg"
-                alt="Diagram showing blood circulation through the lungs, heart and body"
-            />
+            <div className="diagram-wrapper">
+                <img
+                    src="/assets/images/diagram.svg"
+                    alt="Blood circulation diagram"
+                    className="diagram-image"
+                    draggable={false}
+                />
+
+                {diagramMarkers.map((marker) => {
+                    const placedFlag = placedFlags.includes(marker.id)
+                        ? circulationFlags.find(
+                            (flag) => flag.id === marker.id
+                        )
+                        : null;
+
+                    return (
+                        <DiagramMarker
+                            key={marker.id}
+                            marker={marker}
+                            placedFlag={placedFlag}
+                            onMarkerClick={onMarkerClick}
+                        />
+                    );
+                })}
+            </div>
 
             <div className="diagram-legend">
                 <span>

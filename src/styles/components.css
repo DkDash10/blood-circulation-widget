@@ -260,3 +260,136 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* Interactive diagram */
+
+.diagram-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.diagram-wrapper .diagram-image {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Diagram markers */
+
+.diagram-marker {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 10%;
+    aspect-ratio: 1;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    z-index: 2;
+    transition: transform 0.2s ease;
+}
+
+.diagram-marker img {
+    width: 32.5%;
+    height: auto;
+    pointer-events: none;
+    user-select: none;
+}
+
+.diagram-marker:hover {
+    transform: translate(-50%, -50%) scale(1.15);
+}
+
+.diagram-marker:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+    border-radius: 50%;
+}
+
+/* Successfully placed flag */
+
+.flag-button.flag-placed {
+    opacity: 0.4;
+    cursor: default;
+    pointer-events: none;
+    outline: none;
+    box-shadow: none;
+}
+
+.flag-button.flag-placed:hover {
+    transform: none;
+}
+
+/* Flag currently being dragged */
+
+.flag-button.flag-dragging {
+    opacity: 0.35;
+}
+
+/* Completed diagram marker */
+
+.diagram-marker-placed {
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* Prevent selected state on completed flags */
+
+.flag-placed.flag-selected {
+    outline: none;
+}
+
+.reset-button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+/* Draggable flag interactions */
+
+.flag-button {
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+}
+
+.flag-button img {
+    pointer-events: none;
+    user-select: none;
+}
+
+.flag-button:active:not(:disabled),
+.flag-button.flag-dragging {
+    cursor: grabbing;
+}
+
+/* Selected flag */
+
+.flag-button.flag-selected:not(:disabled) {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+/* Floating drag preview */
+
+.flag-button.flag-drag-preview {
+    position: fixed;
+    width: max-content;
+    max-width: 85vw;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 1;
+    margin: 0;
+    transition: none;
+    cursor: grabbing;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.flag-button.flag-drag-preview:hover {
+    transform: translate(-50%, -50%);
+    background: var(--color-primary);
+}
