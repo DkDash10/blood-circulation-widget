@@ -6,6 +6,7 @@ import CirculationDiagram from "./components/CirculationDiagram";
 import FlagTray from "./components/FlagTray";
 import Timeline from "./components/Timeline";
 import WidgetControls from "./components/WidgetControls";
+import FeedbackMessage from "./components/FeedbackMessage";
 
 import useCirculation from "./hooks/useCirculation";
 
@@ -20,6 +21,7 @@ const App = () => {
   const {
     placedFlags,
     activeFlag,
+    feedback,
     completedCount,
     hasStarted,
     handleFlagSelect,
@@ -71,6 +73,10 @@ const App = () => {
               hasStarted={hasStarted}
             />
 
+            <FeedbackMessage
+              feedback={feedback}
+            />
+
             <Timeline
               steps={initialTimelineSteps}
               completedCount={completedCount}
@@ -80,11 +86,11 @@ const App = () => {
 
         {isInsightsOpen && (
           <div
-            className="modal-overlay"
+            className="modal-backdrop"
             onClick={handleCloseInsights}
           >
             <div
-              className="modal-content"
+              className="insights-modal"
               role="dialog"
               aria-modal="true"
               aria-labelledby="insights-title"

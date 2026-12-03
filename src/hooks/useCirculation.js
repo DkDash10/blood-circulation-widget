@@ -1,7 +1,10 @@
 import { useState } from "react";
+
 import {
     circulationFlags,
     diagramMarkers,
+    circulationFeedback,
+    circulationHints,
 } from "../data/circulationData";
 
 const useCirculation = () => {
@@ -20,7 +23,6 @@ const useCirculation = () => {
         if (placedFlags.includes(flagId)) return;
 
         setActiveFlag(flagId);
-        setFeedback(null);
     };
 
     const handleFlagPlacement = (flagId, markerId) => {
@@ -36,18 +38,39 @@ const useCirculation = () => {
             (item) => item.id === markerId
         );
 
-        if (
-            !marker ||
-            flagId !== markerId ||
-            marker.step !== completedCount + 1
-        ) {
+        const draggedFlag = circulationFlags.find(
+            (item) => item.id === flagId
+        );
+
+        const expectedStep = completedCount + 1;
+
+        const hint = circulationHints[expectedStep];
+
+        // Incorrect anatomical position
+
+        if (!marker || flagId !== markerId) {
             setFeedback({
                 type: "error",
-                message: "Try again.",
+                message: "Not yet. Try placing the label again.",
+                hint,
             });
 
             return false;
         }
+
+        // Incorrect circulation sequence
+
+        if (marker.step !== expectedStep) {
+            setFeedback({
+                type: "error",
+                message: `Not yet. The blood reaches the ${draggedFlag.label.toLowerCase()} later.`,
+                hint,
+            });
+
+            return false;
+        }
+
+        // Correct placement
 
         setPlacedFlags((previous) => [
             ...previous,
@@ -58,6 +81,9 @@ const useCirculation = () => {
             type: "success",
             flagId,
             step: marker.step,
+            title: circulationFeedback[flagId].title,
+            description:
+                circulationFeedback[flagId].description,
         });
 
         return true;
