@@ -73,14 +73,20 @@ const App = () => {
               hasStarted={hasStarted}
             />
 
-            <FeedbackMessage
-              feedback={feedback}
-            />
+            <div
+              className={`feedback-timeline ${feedback?.type === "success"
+                ? "has-success-feedback"
+                : ""
+                }`}
+            >
+              <FeedbackMessage feedback={feedback} />
 
-            <Timeline
-              steps={initialTimelineSteps}
-              completedCount={completedCount}
-            />
+              <Timeline
+                steps={initialTimelineSteps}
+                completedCount={completedCount}
+                showConnector={feedback?.type === "success"}
+              />
+            </div>
           </div>
         </div>
 

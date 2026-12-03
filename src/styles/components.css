@@ -126,30 +126,36 @@
     cursor: not-allowed;
 }
 
-/* Timeline */
+/* ========================================
+   Timeline
+======================================== */
 
 .timeline {
     width: 100%;
     margin: 8px 0 0;
-    padding: 0 8px;
+    padding: 0;
 }
 
 .timeline-track {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
     position: relative;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    align-items: start;
 }
+
+/* Timeline connector */
 
 .timeline-track::before {
     content: "";
     position: absolute;
-    top: 17px;
-    left: 17px;
-    right: 17px;
+    top: 18px;
+    left: calc(100% / 14);
+    right: calc(100% / 14);
     height: 2px;
     background: #ffffff;
 }
+
+/* Individual step */
 
 .timeline-step {
     position: relative;
@@ -157,7 +163,10 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    min-width: 0;
 }
+
+/* Default circle */
 
 .timeline-circle {
     width: 36px;
@@ -166,21 +175,65 @@
     place-items: center;
     border: 3px dotted #c7c7c7;
     border-radius: 50%;
-    background: white;
-    color: white;
-    font-size: 10px;
+    background: #ffffff;
+    color: #ffffff;
+    font-size: 14px;
     font-weight: 700;
+    transition:
+        background 200ms ease,
+        border-color 200ms ease;
 }
+
+/* Completed circle */
 
 .timeline-circle.completed {
     border: 0;
-    background: var(--color-primary);
 }
 
+/* Oxygen-poor blood */
+
+.timeline-circle.completed.oxygen-poor {
+    background: #0754c6;
+}
+
+/* Oxygen-rich blood */
+
+.timeline-circle.completed.oxygen-rich {
+    background: #ed174c;
+}
+
+/* Lungs: transition from blue to red */
+
+.timeline-circle.completed.mixed {
+    background: linear-gradient(to right,
+            #0754c6 50%,
+            #ed174c 50%);
+}
+
+/* Starting circle */
+
+.timeline-step:first-child .timeline-circle {
+    font-size: 10px;
+}
+
+/* Step labels */
+
 .timeline-label {
+    width: 100%;
     margin-top: 8px;
-    font-size: 12px;
+    padding: 0 2px;
+    color: var(--color-text);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.3;
     text-align: center;
+    overflow-wrap: break-word;
+}
+
+/* Reserve space for incomplete labels */
+
+.timeline-label-hidden {
+    visibility: hidden;
 }
 
 /* Insights */
@@ -483,4 +536,91 @@
     .feedback-success-title {
         font-size: 14px;
     }
+}
+
+@media (max-width: 760px) {
+    .timeline {
+        margin: 8px auto 65px;
+    }
+
+    .timeline-circle {
+        width: 32px;
+        height: 32px;
+        font-size: 12px;
+    }
+
+    .timeline-track::before {
+        top: 16px;
+    }
+
+    .timeline-label {
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 400px) {
+    .timeline-circle {
+        width: 26px;
+        height: 26px;
+        font-size: 11px;
+        border-width: 2px;
+    }
+
+    .timeline-track::before {
+        top: 13px;
+    }
+
+    .timeline-label {
+        font-size: 9px;
+        padding: 0 1px;
+    }
+
+    .timeline-step:first-child .timeline-circle {
+        font-size: 8px;
+    }
+}
+
+/* ========================================
+   Feedback to timeline connector
+======================================== */
+
+.feedback-timeline {
+    --connector-height: 16px;
+
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Align information panel with connector */
+
+.feedback-timeline.has-success-feedback .feedback-container {
+    justify-content: flex-end;
+}
+
+/* Reserve space for the vertical line */
+
+.feedback-timeline .timeline {
+    margin-top: var(--connector-height);
+}
+
+/* Vertical connector */
+
+.timeline-step.step-connected::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    transform: translateX(-50%);
+    width: 3px;
+    height: var(--connector-height);
+    background: #ffffff;
+    pointer-events: none;
+}
+
+/* Keep circles above connector lines */
+
+.timeline-circle {
+    position: relative;
+    z-index: 1;
 }

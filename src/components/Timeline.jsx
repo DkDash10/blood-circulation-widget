@@ -1,32 +1,82 @@
-function Timeline({ steps, completedCount }) {
+const Timeline = ({
+    steps,
+    completedCount,
+    showConnector = false,
+}) => {
+    const getStepColor = (index) => {
+        if (index === 3) return "mixed";
+        if (index > 3) return "oxygen-rich";
+
+        return "oxygen-poor";
+    };
+
     return (
-        <section className="timeline" aria-label="Circulation progress">
+        <div
+            className="timeline"
+            aria-label="Blood circulation progress"
+        >
             <div className="timeline-track">
                 {steps.map((step, index) => {
-                    const isCompleted = index <= completedCount;
+                    const isCompleted =
+                        index <= completedCount;
+
+                    const isCurrent =
+                        index === completedCount;
+
+                    const hasConnector =
+                        showConnector &&
+                        isCurrent &&
+                        index > 0;
 
                     return (
-                        <div className="timeline-step" key={step}>
+                        <div
+                            key={step}
+                            className={[
+                                "timeline-step",
+                                isCurrent ? "current" : "",
+                                hasConnector
+                                    ? "step-connected"
+                                    : "",
+                            ]
+                                .filter(Boolean)
+                                .join(" ")}
+                            aria-current={
+                                isCurrent ? "step" : undefined
+                            }
+                        >
                             <div
-                                className={`timeline-circle ${isCompleted ? "completed" : ""
-                                    }`}
+                                className={[
+                                    "timeline-circle",
+                                    isCompleted
+                                        ? "completed"
+                                        : "pending",
+                                    isCompleted
+                                        ? getStepColor(index)
+                                        : "",
+                                ]
+                                    .filter(Boolean)
+                                    .join(" ")}
                             >
-                                {index === 0 ? "Start" : ""}
+                                {isCompleted &&
+                                    (index === 0
+                                        ? "Start"
+                                        : index)}
                             </div>
 
-                            {index === 0 && (
-                                <span className="timeline-label">
-                                    Blood vessels
-                                    <br />
-                                    from the body
-                                </span>
-                            )}
+                            <span
+                                className={`timeline-label ${!isCompleted
+                                    ? "timeline-label-hidden"
+                                    : ""
+                                    }`}
+                            >
+                                {step}
+                            </span>
                         </div>
                     );
                 })}
             </div>
-        </section>
+        </div>
     );
-}
+};
 
 export default Timeline;
