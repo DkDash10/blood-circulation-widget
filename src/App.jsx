@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useCallback } from "react";
 
 import Header from "./components/Header";
 import InstructionPanel from "./components/InstructionPanel";
@@ -7,6 +7,7 @@ import FlagTray from "./components/FlagTray";
 import Timeline from "./components/Timeline";
 import WidgetControls from "./components/WidgetControls";
 import FeedbackMessage from "./components/FeedbackMessage";
+import InsightsModal from "./components/InsightsModal";
 
 import useCirculation from "./hooks/useCirculation";
 import useLottieAnimation from "./hooks/useLottieAnimation";
@@ -39,6 +40,7 @@ const App = () => {
     isAnimating,
     isLooping,
     hasAnimationError,
+    animatedCount,
   } = useLottieAnimation({
     completedCount,
     resetVersion,
@@ -73,9 +75,9 @@ const App = () => {
     setIsInsightsOpen(true);
   };
 
-  const handleCloseInsights = () => {
+  const handleCloseInsights = useCallback(() => {
     setIsInsightsOpen(false);
-  };
+  }, []);
 
   return (
     <main className="app">
@@ -92,6 +94,11 @@ const App = () => {
             isReady={isReady}
             isLooping={isLooping}
             isInteractionLocked={isInteractionLocked}
+            animatedCount={
+              hasAnimationError
+                ? completedCount
+                : animatedCount
+            }
           />
 
           <div className="activity-panel">
@@ -132,34 +139,10 @@ const App = () => {
           </div>
         </div>
 
-        {isInsightsOpen && (
-          <div
-            className="modal-backdrop"
-            onClick={handleCloseInsights}
-          >
-            <div
-              className="insights-modal"
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="insights-title"
-              onClick={(event) => event.stopPropagation()}
-            >
-              <h2 id="insights-title">Insights</h2>
-
-              <p>
-                Learn how blood circulates through the
-                heart, lungs and the rest of the body.
-              </p>
-
-              <button
-                type="button"
-                onClick={handleCloseInsights}
-              >
-                Close
-              </button>
-            </div>
-          </div>
-        )}
+        <InsightsModal
+          isOpen={isInsightsOpen}
+          onClose={handleCloseInsights}
+        />
       </section>
     </main>
   );

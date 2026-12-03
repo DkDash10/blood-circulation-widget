@@ -21,6 +21,7 @@ const useLottieAnimation = ({
     const [isLooping, setIsLooping] = useState(false);
     const [hasAnimationError, setHasAnimationError] =
         useState(false);
+    const [animatedCount, setAnimatedCount] = useState(0);
 
     // Initialize both Lottie animations
 
@@ -152,6 +153,7 @@ const useLottieAnimation = ({
             loopAnimation.goToAndStop(0, true);
 
             setIsAnimating(false);
+            setAnimatedCount(0);
 
             return;
         }
@@ -172,8 +174,6 @@ const useLottieAnimation = ({
         setIsAnimating(true);
 
         const handleAnimationComplete = () => {
-            // Restore the original frame reference
-
             progressiveAnimation.resetSegments(true);
 
             progressiveAnimation.goToAndStop(
@@ -181,9 +181,8 @@ const useLottieAnimation = ({
                 true
             );
 
+            setAnimatedCount(completedCount);
             setIsAnimating(false);
-
-            // Start continuous circulation after step 6
 
             if (
                 completedCount ===
@@ -230,6 +229,7 @@ const useLottieAnimation = ({
         isAnimating,
         isLooping,
         hasAnimationError,
+        animatedCount,
     };
 };
 

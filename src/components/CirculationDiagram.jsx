@@ -13,6 +13,7 @@ const CirculationDiagram = ({
     isLooping,
     isReady,
     isInteractionLocked,
+    animatedCount,
 }) => {
     return (
         <div className="diagram-card">
@@ -24,8 +25,8 @@ const CirculationDiagram = ({
                     src="/assets/images/diagram.svg"
                     alt="Blood circulation diagram"
                     className={`diagram-image ${isReady
-                            ? "diagram-image-hidden"
-                            : ""
+                        ? "diagram-image-hidden"
+                        : ""
                         }`}
                     draggable={false}
                 />
@@ -35,8 +36,8 @@ const CirculationDiagram = ({
                 <div
                     ref={progressiveContainerRef}
                     className={`circulation-animation progressive-animation ${isReady
-                            ? "animation-visible"
-                            : ""
+                        ? "animation-visible"
+                        : ""
                         }`}
                     aria-hidden="true"
                 />
@@ -46,11 +47,27 @@ const CirculationDiagram = ({
                 <div
                     ref={loopContainerRef}
                     className={`circulation-animation loop-animation ${isReady && isLooping
-                            ? "animation-visible"
-                            : ""
+                        ? "animation-visible"
+                        : ""
                         }`}
                     aria-hidden="true"
                 />
+
+                {isReady && (
+                    <div className="diagram-anatomy-labels">
+                        <span className="anatomy-label anatomy-lungs">
+                            Lungs
+                        </span>
+
+                        <span className="anatomy-label anatomy-heart">
+                            Heart
+                        </span>
+
+                        <span className="anatomy-label anatomy-body">
+                            Body
+                        </span>
+                    </div>
+                )}
 
                 {/* Interactive markers */}
 
@@ -69,9 +86,8 @@ const CirculationDiagram = ({
                             marker={marker}
                             placedFlag={placedFlag}
                             onMarkerClick={onMarkerClick}
-                            isInteractionLocked={
-                                isInteractionLocked
-                            }
+                            isInteractionLocked={isInteractionLocked}
+                            animatedCount={animatedCount}
                         />
                     );
                 })}

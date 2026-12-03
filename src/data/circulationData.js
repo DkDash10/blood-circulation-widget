@@ -145,3 +145,33 @@ export const circulationAnimationConfig = {
 
     playbackSpeed: 1,
 };
+
+export const markerLabelConfig = {
+    "right-atrium": {
+        text: "Right atrium",
+        position: "left",
+        offsetX: 0,
+        offsetY: 0,
+    },
+
+    "right-ventricle": {
+        text: "Right ventricle",
+        position: "left",
+        offsetX: 0,
+        offsetY: 8,
+    },
+
+    "left-atrium": {
+        text: "Left atrium",
+        position: "right",
+        offsetX: 0,
+        offsetY: -22,
+    },
+
+    "left-ventricle": {
+        text: "Left ventricle",
+        position: "right",
+        offsetX: 0,
+        offsetY: 8,
+    },
+};
