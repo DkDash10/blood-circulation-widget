@@ -1,0 +1,44 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    min-width: 320px;
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    font-family: "Roboto", sans-serif;
+    color: var(--color-text);
+}
+
+button {
+    font: inherit;
+}
+
+button:focus-visible {
+    outline: 3px solid #ffb52e;
+    outline-offset: 3px;
+}
+
+.app {
+    min-height: 100vh;
+    padding: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    background: #f7f7f7;
+}
+
+.widget {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    min-height: 615px;
+    overflow: hidden;
+    padding: 0 7.5% 24px;
+    background: var(--color-background);
+}

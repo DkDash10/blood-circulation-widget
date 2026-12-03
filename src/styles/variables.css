@@ -1,0 +1,16 @@
+:root {
+    font-family: "Roboto", sans-serif;
+
+    --color-background: #20c4d1;
+    --color-primary: #303fba;
+    --color-primary-hover: #24329f;
+    --color-heading: #b00083;
+    --color-text: #101010;
+    --color-white: #ffffff;
+    --color-orange: #ff941b;
+    --color-red: #ed174c;
+
+    --radius-small: 8px;
+    --radius-medium: 12px;
+    --radius-large: 18px;
+}
