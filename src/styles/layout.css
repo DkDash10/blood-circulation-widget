@@ -28,7 +28,7 @@
 
 .widget-content {
     display: grid;
-    grid-template-columns: minmax(300px, 40%) minmax(0, 60%);
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
     gap: 4%;
     align-items: start;
 }
@@ -56,5 +56,39 @@
 
     .widget-intro {
         font-size: 13px;
+    }
+}
+
+@media (min-width: 761px) and (max-width: 1200px) and (orientation: portrait) {
+
+    .widget-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .diagram-card {
+        width: 100%;
+        max-width: 420px;
+    }
+
+    .activity-panel {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+/* Tablet: reserve space for the absolute Insights control. */
+@media (min-width: 761px) and (max-width: 1200px) {
+    .widget {
+        padding-bottom: 64px;
+    }
+}
+
+@media (min-width: 761px) and (max-width: 1200px) and (orientation: landscape) {
+    .widget-content {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+        gap: 3%;
     }
 }

@@ -968,3 +968,93 @@
         font-size: 8px;
     }
 }
+
+/* ========================================
+   Tablet responsive styles
+======================================== */
+@media (min-width: 761px) and (max-width: 1200px) {
+    .diagram-card {
+        min-height: 0;
+    }
+
+    .timeline-circle {
+        width: 30px;
+        height: 30px;
+        font-size: 12px;
+    }
+
+    .timeline-track::before {
+        top: 15px;
+    }
+
+    .timeline-label {
+        font-size: 10px;
+        line-height: 1.3;
+        padding: 0 1px;
+        overflow-wrap: normal;
+        word-break: normal;
+    }
+
+    .flag-button {
+        font-size: 13px;
+        gap: 6px;
+        padding: 8px;
+    }
+
+    .flag-button img {
+        width: 16px;
+        flex-shrink: 0;
+    }
+
+    .diagram-marker-label {
+        font-size: 9px;
+        width: 38px;
+    }
+
+    .diagram-marker-label.label-left {
+        right: calc(50% + 20px);
+    }
+
+    .diagram-marker-label.label-right {
+        left: calc(50% + 20px);
+    }
+
+    .diagram-marker-label::after {
+        width: 10px;
+    }
+
+    .diagram-pin-icon {
+        width: 16px;
+        height: 25px;
+    }
+
+    .insights-button {
+        right: 12px;
+        bottom: 12px;
+        font-size: 13px;
+    }
+
+    .instruction-panel {
+        font-size: 13px;
+    }
+}
+
+@media (min-width: 761px) and (max-width: 1200px) and (orientation: portrait) {
+    .timeline-label {
+        font-size: 11px;
+    }
+
+    .flag-button {
+        font-size: 15px;
+    }
+
+    .instruction-panel {
+        font-size: 15px;
+    }
+
+    .modal-backdrop {
+        position: fixed;
+        align-items: center;
+        justify-content: center;
+    }
+}
