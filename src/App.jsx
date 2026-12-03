@@ -48,7 +48,7 @@ const App = () => {
 
   const isActivityComplete =
     completedCount === circulationFlags.length &&
-    animatedCount === circulationFlags.length &&
+    (hasAnimationError || animatedCount === circulationFlags.length) &&
     !isAnimating;
 
   const isInteractionLocked =
@@ -113,8 +113,8 @@ const App = () => {
               flags={circulationFlags}
               placedFlags={placedFlags}
               activeFlag={activeFlag}
-              onFlagSelect={handleFlagSelect}
-              onFlagDrop={handleFlagPlacement}
+              onFlagSelect={handleSafeFlagSelect}
+              onFlagDrop={handleSafeFlagPlacement}
               onDragCancel={handleDragCancel}
               isInteractionLocked={
                 isInteractionLocked
